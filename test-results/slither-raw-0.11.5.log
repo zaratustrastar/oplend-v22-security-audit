@@ -1,0 +1,375 @@
+'forge clean' running (wd: /root/oplend-v22-security-audit-clean)
+'forge config --json' running
+'forge build --build-info --skip ./test/** ./script/** --force' running (wd: /root/oplend-v22-security-audit-clean)
+INFO:Detectors:
+Detector: arbitrary-send-erc20
+PMFIPositionVaultV22._safeTransferRepaymentUsdcFromExact(address,uint256) (src/PMFIOpLendingV22.sol#346-363) uses arbitrary from in transferFrom: IERC20(address(usdc)).safeTransferFrom(payer,address(this),amount) (src/PMFIOpLendingV22.sol#351)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#arbitrary-from-in-transferfrom
+INFO:Detectors:
+Detector: incorrect-exp
+Math.mulDiv(uint256,uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#123-202) has bitwise-xor operator ^ instead of the exponentiation operator **: 
+	 - inverse = (3 * denominator) ^ 2 (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#184)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-exponentiation
+INFO:Detectors:
+Detector: reentrancy-balance
+Reentrancy in PMFIPositionVaultV22._redeemP(address,uint256) (src/PMFIOpLendingV22.sol#483-519):
+	External call allowing reentrancy:
+	- IERC20(address(collateral)).safeTransfer(user,collateralOut) (src/PMFIOpLendingV22.sol#492)
+	Balance read before the call:
+	- userCollateralBefore = collateral.balanceOf(user) (src/PMFIOpLendingV22.sol#490)
+	Possible stale balance used after the call in a condition:
+	- userCollateralAfter < userCollateralBefore || userCollateralAfter - userCollateralBefore != collateralOut (src/PMFIOpLendingV22.sol#497-498)
+		- stale variable `userCollateralBefore`
+Reentrancy in PMFIPositionVaultV22._redeemP(address,uint256) (src/PMFIOpLendingV22.sol#483-519):
+	External call allowing reentrancy:
+	- IERC20(address(usdc)).safeTransfer(user,usdcOut) (src/PMFIOpLendingV22.sol#509)
+	Balance read before the call:
+	- userUsdcBefore = usdc.balanceOf(user) (src/PMFIOpLendingV22.sol#507)
+	Possible stale balance used after the call in a condition:
+	- userUsdcAfter < userUsdcBefore || userUsdcAfter - userUsdcBefore != usdcOut (src/PMFIOpLendingV22.sol#513)
+		- stale variable `userUsdcBefore`
+Reentrancy in PMFIPositionFactoryV22._safeTransferCollateralFromExact(IERC20Metadata,address,address,uint256) (src/PMFIOpLendingV22.sol#640-660):
+	External call allowing reentrancy:
+	- IERC20(address(token)).safeTransferFrom(payer,recipient,amount) (src/PMFIOpLendingV22.sol#647)
+	Balance read before the call:
+	- payerBalanceBefore = token.balanceOf(payer) (src/PMFIOpLendingV22.sol#643)
+	Possible stale balance used after the call in a condition:
+	- payerBalanceAfter > payerBalanceBefore || payerBalanceBefore - payerBalanceAfter != amount || recipientBalanceAfter < recipientBalanceBefore || recipientBalanceAfter - recipientBalanceBefore != amount (src/PMFIOpLendingV22.sol#654-656)
+		- stale variable `payerBalanceBefore`
+Reentrancy in PMFIPositionFactoryV22._safeTransferCollateralFromExact(IERC20Metadata,address,address,uint256) (src/PMFIOpLendingV22.sol#640-660):
+	External call allowing reentrancy:
+	- IERC20(address(token)).safeTransferFrom(payer,recipient,amount) (src/PMFIOpLendingV22.sol#647)
+	Balance read before the call:
+	- recipientBalanceBefore = token.balanceOf(recipient) (src/PMFIOpLendingV22.sol#645)
+	Possible stale balance used after the call in a condition:
+	- payerBalanceAfter > payerBalanceBefore || payerBalanceBefore - payerBalanceAfter != amount || recipientBalanceAfter < recipientBalanceBefore || recipientBalanceAfter - recipientBalanceBefore != amount (src/PMFIOpLendingV22.sol#654-656)
+		- stale variable `recipientBalanceBefore`
+Reentrancy in PMFIPrimaryMarketplaceV22._safeTransferPurchaseUsdcFromExact(address,uint256) (src/PMFIOpLendingV22.sol#925-943):
+	External call allowing reentrancy:
+	- IERC20(address(USDC)).safeTransferFrom(payer,address(this),amount) (src/PMFIOpLendingV22.sol#930)
+	Balance read before the call:
+	- payerBalanceBefore = USDC.balanceOf(payer) (src/PMFIOpLendingV22.sol#926)
+	Possible stale balance used after the call in a condition:
+	- payerBalanceAfter > payerBalanceBefore || payerBalanceBefore - payerBalanceAfter != amount || marketplaceBalanceAfter < marketplaceBalanceBefore || marketplaceBalanceAfter - marketplaceBalanceBefore != amount (src/PMFIOpLendingV22.sol#937-939)
+		- stale variable `payerBalanceBefore`
+Reentrancy in PMFIPrimaryMarketplaceV22._safeTransferPurchaseUsdcFromExact(address,uint256) (src/PMFIOpLendingV22.sol#925-943):
+	External call allowing reentrancy:
+	- IERC20(address(USDC)).safeTransferFrom(payer,address(this),amount) (src/PMFIOpLendingV22.sol#930)
+	Balance read before the call:
+	- marketplaceBalanceBefore = USDC.balanceOf(address(this)) (src/PMFIOpLendingV22.sol#928)
+	Possible stale balance used after the call in a condition:
+	- payerBalanceAfter > payerBalanceBefore || payerBalanceBefore - payerBalanceAfter != amount || marketplaceBalanceAfter < marketplaceBalanceBefore || marketplaceBalanceAfter - marketplaceBalanceBefore != amount (src/PMFIOpLendingV22.sol#937-939)
+		- stale variable `marketplaceBalanceBefore`
+Reentrancy in PMFIPositionVaultV22._safeTransferRepaymentUsdcFromExact(address,uint256) (src/PMFIOpLendingV22.sol#346-363):
+	External call allowing reentrancy:
+	- IERC20(address(usdc)).safeTransferFrom(payer,address(this),amount) (src/PMFIOpLendingV22.sol#351)
+	Balance read before the call:
+	- payerBalanceBefore = usdc.balanceOf(payer) (src/PMFIOpLendingV22.sol#347)
+	Possible stale balance used after the call in a condition:
+	- payerBalanceAfter > payerBalanceBefore || payerBalanceBefore - payerBalanceAfter != amount || vaultBalanceAfter < vaultBalanceBefore || vaultBalanceAfter - vaultBalanceBefore != amount (src/PMFIOpLendingV22.sol#358-359)
+		- stale variable `payerBalanceBefore`
+Reentrancy in PMFIPositionVaultV22._safeTransferRepaymentUsdcFromExact(address,uint256) (src/PMFIOpLendingV22.sol#346-363):
+	External call allowing reentrancy:
+	- IERC20(address(usdc)).safeTransferFrom(payer,address(this),amount) (src/PMFIOpLendingV22.sol#351)
+	Balance read before the call:
+	- vaultBalanceBefore = usdc.balanceOf(address(this)) (src/PMFIOpLendingV22.sol#349)
+	Possible stale balance used after the call in a condition:
+	- payerBalanceAfter > payerBalanceBefore || payerBalanceBefore - payerBalanceAfter != amount || vaultBalanceAfter < vaultBalanceBefore || vaultBalanceAfter - vaultBalanceBefore != amount (src/PMFIOpLendingV22.sol#358-359)
+		- stale variable `vaultBalanceBefore`
+Reentrancy in PMFIPrimaryMarketplaceV22._safeTransferUsdcExact(address,uint256) (src/PMFIOpLendingV22.sol#1018-1036):
+	External call allowing reentrancy:
+	- IERC20(address(USDC)).safeTransfer(recipient,amount) (src/PMFIOpLendingV22.sol#1023)
+	Balance read before the call:
+	- senderBalanceBefore = USDC.balanceOf(address(this)) (src/PMFIOpLendingV22.sol#1019)
+	Possible stale balance used after the call in a condition:
+	- senderBalanceAfter > senderBalanceBefore || senderBalanceBefore - senderBalanceAfter != amount || recipientBalanceAfter < recipientBalanceBefore || recipientBalanceAfter - recipientBalanceBefore != amount (src/PMFIOpLendingV22.sol#1030-1032)
+		- stale variable `senderBalanceBefore`
+Reentrancy in PMFIPrimaryMarketplaceV22._safeTransferUsdcExact(address,uint256) (src/PMFIOpLendingV22.sol#1018-1036):
+	External call allowing reentrancy:
+	- IERC20(address(USDC)).safeTransfer(recipient,amount) (src/PMFIOpLendingV22.sol#1023)
+	Balance read before the call:
+	- recipientBalanceBefore = USDC.balanceOf(recipient) (src/PMFIOpLendingV22.sol#1021)
+	Possible stale balance used after the call in a condition:
+	- senderBalanceAfter > senderBalanceBefore || senderBalanceBefore - senderBalanceAfter != amount || recipientBalanceAfter < recipientBalanceBefore || recipientBalanceAfter - recipientBalanceBefore != amount (src/PMFIOpLendingV22.sol#1030-1032)
+		- stale variable `recipientBalanceBefore`
+Reentrancy in PMFIPositionVaultV22.claimCollateralRefund(address) (src/PMFIOpLendingV22.sol#281-300):
+	External call allowing reentrancy:
+	- IERC20(address(collateral)).safeTransfer(recipient,amount) (src/PMFIOpLendingV22.sol#291)
+	Balance read before the call:
+	- recipientBalanceBefore = collateral.balanceOf(recipient) (src/PMFIOpLendingV22.sol#290)
+	Possible stale balance used after the call in a condition:
+	- recipientBalanceAfter < recipientBalanceBefore || recipientBalanceAfter - recipientBalanceBefore != amount (src/PMFIOpLendingV22.sol#294)
+		- stale variable `recipientBalanceBefore`
+Reentrancy in PMFIPositionVaultV22.redeemPair(uint256) (src/PMFIOpLendingV22.sol#303-331):
+	External call allowing reentrancy:
+	- IERC20(address(collateral)).safeTransfer(msg.sender,amount) (src/PMFIOpLendingV22.sol#316)
+	Balance read before the call:
+	- recipientBalanceBefore = collateral.balanceOf(msg.sender) (src/PMFIOpLendingV22.sol#314)
+	Possible stale balance used after the call in a condition:
+	- recipientBalanceAfter < recipientBalanceBefore || recipientBalanceAfter - recipientBalanceBefore != amount (src/PMFIOpLendingV22.sol#320)
+		- stale variable `recipientBalanceBefore`
+Reentrancy in PMFIPositionVaultV22.repayInFull() (src/PMFIOpLendingV22.sol#368-417):
+	External call allowing reentrancy:
+	- IERC20(address(collateral)).safeTransfer(borrower,nAmount) (src/PMFIOpLendingV22.sol#403)
+	Balance read before the call:
+	- borrowerCollateralBefore = collateral.balanceOf(borrower) (src/PMFIOpLendingV22.sol#401)
+	Possible stale balance used after the call in a condition:
+	- borrowerCollateralAfter < borrowerCollateralBefore || borrowerCollateralAfter - borrowerCollateralBefore != nAmount (src/PMFIOpLendingV22.sol#408-409)
+		- stale variable `borrowerCollateralBefore`
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities
+INFO:Detectors:
+Detector: reentrancy-eth
+Reentrancy in PMFIPrimaryMarketplaceV22.buy(uint256,uint256,uint256) (src/PMFIOpLendingV22.sol#947-982):
+	External calls:
+	- _safeTransferPurchaseUsdcFromExact(msg.sender,totalPaid) (src/PMFIOpLendingV22.sol#968)
+		- returndata = address(token).functionCall(data) (lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol#96)
+		- IERC20(address(USDC)).safeTransferFrom(payer,address(this),amount) (src/PMFIOpLendingV22.sol#930)
+		- (success,returndata) = target.call{value: value}(data) (lib/openzeppelin-contracts/contracts/utils/Address.sol#87)
+	- _safeTransferUsdcExact(s.seller,sellerPrice) (src/PMFIOpLendingV22.sol#970)
+		- returndata = address(token).functionCall(data) (lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol#96)
+		- IERC20(address(USDC)).safeTransfer(recipient,amount) (src/PMFIOpLendingV22.sol#1023)
+		- (success,returndata) = target.call{value: value}(data) (lib/openzeppelin-contracts/contracts/utils/Address.sol#87)
+	- IERC20(address(s.pToken)).safeTransfer(msg.sender,pAmount) (src/PMFIOpLendingV22.sol#972)
+	External calls sending eth:
+	- _safeTransferPurchaseUsdcFromExact(msg.sender,totalPaid) (src/PMFIOpLendingV22.sol#968)
+		- (success,returndata) = target.call{value: value}(data) (lib/openzeppelin-contracts/contracts/utils/Address.sol#87)
+	- _safeTransferUsdcExact(s.seller,sellerPrice) (src/PMFIOpLendingV22.sol#970)
+		- (success,returndata) = target.call{value: value}(data) (lib/openzeppelin-contracts/contracts/utils/Address.sol#87)
+	State variables written after the call(s):
+	- s.active = false (src/PMFIOpLendingV22.sol#976)
+	PMFIPrimaryMarketplaceV22.sales (src/PMFIOpLendingV22.sol#792) can be used in cross function reentrancies:
+	- PMFIPrimaryMarketplaceV22.quoteFee(uint256,uint256) (src/PMFIOpLendingV22.sol#907-911)
+	- PMFIPrimaryMarketplaceV22.quoteUsdc(uint256,uint256) (src/PMFIOpLendingV22.sol#894-904)
+	- PMFIPrimaryMarketplaceV22.registerPrimarySale(address) (src/PMFIOpLendingV22.sol#852-890)
+	- PMFIPrimaryMarketplaceV22.sales (src/PMFIOpLendingV22.sol#792)
+	- PMFIPrimaryMarketplaceV22.salesLength() (src/PMFIOpLendingV22.sol#1050-1052)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-1
+INFO:Detectors:
+Detector: divide-before-multiply
+Math.mulDiv(uint256,uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#169)
+	- inverse = (3 * denominator) ^ 2 (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#184)
+Math.mulDiv(uint256,uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#188)
+Math.mulDiv(uint256,uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#189)
+Math.mulDiv(uint256,uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#190)
+Math.mulDiv(uint256,uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#191)
+Math.mulDiv(uint256,uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#192)
+Math.mulDiv(uint256,uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#193)
+Math.mulDiv(uint256,uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- prod0 = prod0 / twos (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#172)
+	- result = prod0 * inverse (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#199)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#divide-before-multiply
+INFO:Detectors:
+Detector: incorrect-equality
+PMFIPositionFactoryV22.withdrawCreationFees() (src/PMFIOpLendingV22.sol#753-762) uses a dangerous strict equality:
+	- amount == 0 (src/PMFIOpLendingV22.sol#756)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-strict-equalities
+INFO:Detectors:
+Detector: reentrancy-no-eth
+Reentrancy in PMFIPositionVaultV22._redeemP(address,uint256) (src/PMFIOpLendingV22.sol#483-519):
+	External calls:
+	- P.burn(user,amount) (src/PMFIOpLendingV22.sol#485)
+	State variables written after the call(s):
+	- accountedCollateral -= collateralOut (src/PMFIOpLendingV22.sol#488)
+	PMFIPositionVaultV22.accountedCollateral (src/PMFIOpLendingV22.sol#131) can be used in cross function reentrancies:
+	- PMFIPositionVaultV22.accountedCollateral (src/PMFIOpLendingV22.sol#131)
+	- PMFIPositionVaultV22.initializePosition() (src/PMFIOpLendingV22.sol#237-249)
+	- PMFIPositionVaultV22.previewRedeemP(uint256) (src/PMFIOpLendingV22.sol#464-477)
+Reentrancy in PMFIPositionVaultV22._redeemP(address,uint256) (src/PMFIOpLendingV22.sol#483-519):
+	External calls:
+	- P.burn(user,amount) (src/PMFIOpLendingV22.sol#485)
+	- IERC20(address(collateral)).safeTransfer(user,collateralOut) (src/PMFIOpLendingV22.sol#492)
+	State variables written after the call(s):
+	- usdcPoolRemaining -= usdcOut (src/PMFIOpLendingV22.sol#505)
+	PMFIPositionVaultV22.usdcPoolRemaining (src/PMFIOpLendingV22.sol#142) can be used in cross function reentrancies:
+	- PMFIPositionVaultV22.previewRedeemP(uint256) (src/PMFIOpLendingV22.sol#464-477)
+	- PMFIPositionVaultV22.usdcPoolRemaining (src/PMFIOpLendingV22.sol#142)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-2
+INFO:Detectors:
+Detector: missing-zero-check
+Ownable2Step.transferOwnership(address).newOwner (lib/openzeppelin-contracts/contracts/access/Ownable2Step.sol#35) lacks a zero-check on :
+		- _pendingOwner = newOwner (lib/openzeppelin-contracts/contracts/access/Ownable2Step.sol#36)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation
+INFO:Detectors:
+Detector: reentrancy-benign
+Reentrancy in PMFIPositionVaultV22.closeFunding(uint256) (src/PMFIOpLendingV22.sol#253-277):
+	External calls:
+	- P.burn(marketplace,unsoldP) (src/PMFIOpLendingV22.sol#264)
+	- N.burn(borrower,unsoldP) (src/PMFIOpLendingV22.sol#265)
+	State variables written after the call(s):
+	- accountedCollateral -= unsoldP (src/PMFIOpLendingV22.sol#267)
+	- closedWithoutOutstandingP = true (src/PMFIOpLendingV22.sol#272)
+	- collateralRefundClaim = unsoldP (src/PMFIOpLendingV22.sol#268)
+Reentrancy in PMFIPositionFactoryV22.createPosition(PMFIPositionFactoryV22.CreatePositionParams) (src/PMFIOpLendingV22.sol#664-729):
+	External calls:
+	- _safeTransferCollateralFromExact(params.collateral,msg.sender,vault,params.collateralAmount) (src/PMFIOpLendingV22.sol#718)
+		- returndata = address(token).functionCall(data) (lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol#96)
+		- IERC20(address(token)).safeTransferFrom(payer,recipient,amount) (src/PMFIOpLendingV22.sol#647)
+		- (success,returndata) = target.call{value: value}(data) (lib/openzeppelin-contracts/contracts/utils/Address.sol#87)
+	- v.initializePosition() (src/PMFIOpLendingV22.sol#720)
+	External calls sending eth:
+	- _safeTransferCollateralFromExact(params.collateral,msg.sender,vault,params.collateralAmount) (src/PMFIOpLendingV22.sol#718)
+		- (success,returndata) = target.call{value: value}(data) (lib/openzeppelin-contracts/contracts/utils/Address.sol#87)
+	State variables written after the call(s):
+	- allVaults.push(vault) (src/PMFIOpLendingV22.sol#724)
+	- creatorOf[vault] = msg.sender (src/PMFIOpLendingV22.sol#723)
+	- isVault[vault] = true (src/PMFIOpLendingV22.sol#722)
+Reentrancy in PMFIPositionVaultV22.redeemPair(uint256) (src/PMFIOpLendingV22.sol#303-331):
+	External calls:
+	- P.burn(msg.sender,amount) (src/PMFIOpLendingV22.sol#311)
+	- N.burn(msg.sender,amount) (src/PMFIOpLendingV22.sol#312)
+	- IERC20(address(collateral)).safeTransfer(msg.sender,amount) (src/PMFIOpLendingV22.sol#316)
+	State variables written after the call(s):
+	- closedWithoutOutstandingP = true (src/PMFIOpLendingV22.sol#326)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-3
+INFO:Detectors:
+Detector: reentrancy-events
+Reentrancy in PMFIPositionVaultV22.initializePosition() (src/PMFIOpLendingV22.sol#237-249):
+	External calls:
+	- P.mint(marketplace,initialCollateralAmount) (src/PMFIOpLendingV22.sol#245)
+	- N.mint(borrower,initialCollateralAmount) (src/PMFIOpLendingV22.sol#246)
+	Event emitted after the call(s):
+	- PositionInitialized(borrower,initialCollateralAmount,initialCollateralAmount,initialCollateralAmount) (src/PMFIOpLendingV22.sol#248)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-4
+INFO:Detectors:
+Detector: timestamp
+PMFIPositionVaultV22.constructor(PMFIPositionConfigV22) (src/PMFIOpLendingV22.sol#188-234) uses timestamp for comparisons
+	Dangerous comparisons:
+	- config.fundingDeadline <= block.timestamp || config.repaymentDeadline <= config.fundingDeadline (src/PMFIOpLendingV22.sol#198)
+PMFIPositionVaultV22.repayInFull() (src/PMFIOpLendingV22.sol#368-417) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp > repaymentDeadline (src/PMFIOpLendingV22.sol#373)
+PMFIPositionVaultV22._settle() (src/PMFIOpLendingV22.sol#436-459) uses timestamp for comparisons
+	Dangerous comparisons:
+	- deadlinePassed = block.timestamp > repaymentDeadline (src/PMFIOpLendingV22.sol#442)
+	- ! early && ! deadlinePassed (src/PMFIOpLendingV22.sol#443)
+PMFIPositionFactoryV22.createPosition(PMFIPositionFactoryV22.CreatePositionParams) (src/PMFIOpLendingV22.sol#664-729) uses timestamp for comparisons
+	Dangerous comparisons:
+	- params.fundingDeadline <= block.timestamp (src/PMFIOpLendingV22.sol#686)
+	- fundingPeriod < MIN_FUNDING_PERIOD || fundingPeriod > MAX_FUNDING_PERIOD || params.repaymentDeadline <= params.fundingDeadline || params.repaymentDeadline - params.fundingDeadline > MAX_REPAYMENT_PERIOD (src/PMFIOpLendingV22.sol#689-691)
+PMFIPrimaryMarketplaceV22.registerPrimarySale(address) (src/PMFIOpLendingV22.sol#852-890) uses timestamp for comparisons
+	Dangerous comparisons:
+	- expiry <= block.timestamp (src/PMFIOpLendingV22.sol#867)
+PMFIPrimaryMarketplaceV22.buy(uint256,uint256,uint256) (src/PMFIOpLendingV22.sol#947-982) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp >= s.expiry (src/PMFIOpLendingV22.sol#952)
+PMFIPrimaryMarketplaceV22.closeExpired(uint256) (src/PMFIOpLendingV22.sol#995-1002) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < s.expiry (src/PMFIOpLendingV22.sol#998)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+INFO:Detectors:
+Detector: assembly
+Address._revert(bytes) (lib/openzeppelin-contracts/contracts/utils/Address.sol#146-158) uses assembly
+	- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Address.sol#151-154)
+Math.mulDiv(uint256,uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#123-202) uses assembly
+	- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#130-133)
+	- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#154-161)
+	- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#167-176)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#assembly-usage
+INFO:Detectors:
+Detector: pragma
+2 different versions of Solidity are used:
+	- Version constraint ^0.8.20 is used by:
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/access/Ownable.sol#4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/access/Ownable2Step.sol#4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/interfaces/draft-IERC6093.sol#3)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol#4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol#4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Metadata.sol#4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Permit.sol#4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol#4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/utils/Address.sol#4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/utils/Context.sol#4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol#4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#4)
+	- Version constraint ^0.8.24 is used by:
+		-^0.8.24 (src/PMFIOpLendingV22.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#different-pragma-directives-are-used
+INFO:Detectors:
+Detector: cyclomatic-complexity
+PMFIPositionFactoryV22.createPosition(PMFIPositionFactoryV22.CreatePositionParams) (src/PMFIOpLendingV22.sol#664-729) has a high cyclomatic complexity (12).
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#cyclomatic-complexity
+INFO:Detectors:
+Detector: solc-version
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (lib/openzeppelin-contracts/contracts/access/Ownable.sol#4)
+	- ^0.8.20 (lib/openzeppelin-contracts/contracts/access/Ownable2Step.sol#4)
+	- ^0.8.20 (lib/openzeppelin-contracts/contracts/interfaces/draft-IERC6093.sol#3)
+	- ^0.8.20 (lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol#4)
+	- ^0.8.20 (lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol#4)
+	- ^0.8.20 (lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Metadata.sol#4)
+	- ^0.8.20 (lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Permit.sol#4)
+	- ^0.8.20 (lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol#4)
+	- ^0.8.20 (lib/openzeppelin-contracts/contracts/utils/Address.sol#4)
+	- ^0.8.20 (lib/openzeppelin-contracts/contracts/utils/Context.sol#4)
+	- ^0.8.20 (lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol#4)
+	- ^0.8.20 (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#4)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+INFO:Detectors:
+Detector: low-level-calls
+Low level call in SafeERC20._callOptionalReturnBool(IERC20,bytes) (lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol#110-117):
+	- (success,returndata) = address(token).call(data) (lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol#115)
+Low level call in Address.sendValue(address,uint256) (lib/openzeppelin-contracts/contracts/utils/Address.sol#41-50):
+	- (success,None) = recipient.call{value: amount}() (lib/openzeppelin-contracts/contracts/utils/Address.sol#46)
+Low level call in Address.functionCallWithValue(address,bytes,uint256) (lib/openzeppelin-contracts/contracts/utils/Address.sol#83-89):
+	- (success,returndata) = target.call{value: value}(data) (lib/openzeppelin-contracts/contracts/utils/Address.sol#87)
+Low level call in Address.functionStaticCall(address,bytes) (lib/openzeppelin-contracts/contracts/utils/Address.sol#95-98):
+	- (success,returndata) = target.staticcall(data) (lib/openzeppelin-contracts/contracts/utils/Address.sol#96)
+Low level call in Address.functionDelegateCall(address,bytes) (lib/openzeppelin-contracts/contracts/utils/Address.sol#104-107):
+	- (success,returndata) = target.delegatecall(data) (lib/openzeppelin-contracts/contracts/utils/Address.sol#105)
+Low level call in PMFIPositionFactoryV22.withdrawCreationFees() (src/PMFIOpLendingV22.sol#753-762):
+	- (ok,None) = address(feeRecipient).call{value: amount}() (src/PMFIOpLendingV22.sol#758)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+INFO:Detectors:
+Detector: naming-convention
+Function IERC20Permit.DOMAIN_SEPARATOR() (lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Permit.sol#89) is not in mixedCase
+Function IPMFIPositionFactoryV22.USDC() (src/PMFIOpLendingV22.sol#29) is not in mixedCase
+Function IPMFIPositionVaultV22.P() (src/PMFIOpLendingV22.sol#37) is not in mixedCase
+Variable PMFIPositionVaultV22.P (src/PMFIOpLendingV22.sol#107) is not in mixedCase
+Variable PMFIPositionVaultV22.N (src/PMFIOpLendingV22.sol#108) is not in mixedCase
+Variable PMFIPositionFactoryV22.USDC (src/PMFIOpLendingV22.sol#543) is not in mixedCase
+Variable PMFIPrimaryMarketplaceV22.USDC (src/PMFIOpLendingV22.sol#773) is not in mixedCase
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#conformance-to-solidity-naming-conventions
+INFO:Slither:. analyzed (21 contracts with 101 detectors), 57 result(s) found
+
+=== RESUME STOPPED ===
+Exit code: 255
+## No commits yet on main...origin/main [gone]
+?? .gitignore
+?? AUDIT-REPORT.md
+?? DEPENDENCIES.md
+?? DEPLOYMENT.md
+?? FINDINGS-STATUS.md
+?? LIMITATIONS.md
+?? README.md
+?? REMEDIATION-STATUS.md
+?? SCOPE.md
+?? abi/
+?? findings/
+?? foundry.toml
+?? lib/
+?? methodology/
+?? remappings.txt
+?? reproducibility/
+?? src/
+?? test-results/
+?? test/
+?? verification/
+Nothing was committed or pushed.
+Report: /root/oplend-v22-audit-resume-20260621T010156Z.log

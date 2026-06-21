@@ -1,0 +1,348 @@
+No files changed, compilation skipped
+
+Ran 4 tests for test/PMFIOpLendingV22.manual-review-pass2-regression.t.sol:PMFIOpLendingV22ManualReviewPass2RegressionTest
+[PASS] test_FeeWithdrawalRecipientTaxRemainsRetryable() (gas: 11142557)
+[PASS] test_FeeWithdrawalSenderSurchargeCannotConsumeDonation() (gas: 11166573)
+[PASS] test_SellerRecipientTaxCannotUnderpayOrAdvanceSale() (gas: 11253519)
+[PASS] test_SellerSenderSurchargeCannotConsumeProtocolFees() (gas: 11254406)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 11.82ms (7.24ms CPU time)
+
+Ran 3 tests for test/PMFIOpLendingV22.manual-review-pass3-regression.t.sol:PMFIOpLendingV22ManualReviewPass3RegressionTest
+[PASS] test_BuyerUsdcSenderSurchargeCannotOverchargeBuyerOrAdvanceSale() (gas: 4205472)
+[PASS] test_CollateralSenderSurchargeCannotOverchargeBorrowerOrCreatePosition() (gas: 7334064)
+[PASS] test_RepaymentUsdcSenderSurchargeCannotOverchargeBorrowerOrRepay() (gas: 4215350)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 4.24ms (3.29ms CPU time)
+
+Ran 7 tests for test/PMFIOpLendingV22.adversarial.t.sol:PMFIOpLendingV22AdversarialTest
+[PASS] test_BlocklistedBorrowerMakesPurchaseRevertAtomically() (gas: 10901807)
+[PASS] test_BlocklistedUsdcRedemptionFailsAtomicallyAndCanRetry() (gas: 10853491)
+[PASS] test_FalseReturnCollateralIsRejectedAtomically() (gas: 10043657)
+[PASS] test_FeeOnTransferCollateralIsRejectedAtomically() (gas: 10233889)
+[PASS] test_FeeOnTransferUsdcPurchaseRevertsAtomicallyAndCanRetry() (gas: 10933082)
+[PASS] test_NoReturnCollateralSupportsPullRefundAndDefaultRedemption() (gas: 10714082)
+[PASS] test_SlashedCollateralRedemptionFailsAtomicallyAndCanRetry() (gas: 10805720)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 20.13ms (14.22ms CPU time)
+
+Ran 5 tests for test/PMFIOpLendingV22.manual-review-pass4-reentrancy.t.sol:PMFIOpLendingV22ManualReviewPass4ReentrancyTest
+[PASS] test_ReentrantCollateralCannotReenterCreatePosition() (gas: 4321857)
+[PASS] test_ReentrantCollateralCannotReenterRedeemP() (gas: 4248142)
+[PASS] test_ReentrantCollateralCannotReenterRedeemPair() (gas: 4280269)
+[PASS] test_ReentrantCollateralCannotReenterRepayInFull() (gas: 4225387)
+[PASS] test_ReentrantUsdcCannotReenterBuy() (gas: 4280901)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 5.20ms (4.08ms CPU time)
+
+Ran 3 tests for test/PMFIOpLendingV22.prefund-regression.t.sol:PMFIOpLendingV22PrefundRegressionTest
+[PASS] test_DonationDoesNotIncreaseBorrowerRefundClaim() (gas: 4055224)
+[PASS] test_DonationDoesNotIncreaseDefaultRecovery() (gas: 4046284)
+[PASS] test_PrefundDoesNotBlockCreationOrMintExtraClaims() (gas: 3901160)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 3.05ms (2.14ms CPU time)
+
+Ran 6 tests for test/PMFIOpLendingV22.binary-settlement-regression.t.sol:PMFIOpLendingV22BinarySettlementRegressionTest
+[PASS] test_DefaultSettlementIsCollateralOnlyDespiteUsdcDonation() (gas: 4072076)
+[PASS] test_FullRepaymentSettlementIgnoresPreSettlementUsdcDonation() (gas: 4086345)
+[PASS] test_FullyRepaidRedemptionNeverTouchesCollateral() (gas: 4034411)
+[PASS] test_PostSettlementCollateralDonationDoesNotIncreaseDefaultRedemption() (gas: 4029041)
+[PASS] test_PostSettlementUsdcDonationDoesNotIncreaseFinalRedemption() (gas: 4042341)
+[PASS] test_SplitRedemptionsUseTrackedUsdcPoolAndLeaveDonation() (gas: 4073911)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 7.38ms (5.80ms CPU time)
+
+Ran 4 tests for test/PMFIOpLendingV22.refund-regression.t.sol:PMFIOpLendingV22RefundRegressionTest
+[PASS] test_BlockedCollateralDoesNotBlockCancellation() (gas: 4076786)
+[PASS] test_BlockedCollateralDoesNotBlockExpiredClosure() (gas: 4075333)
+[PASS] test_CancellationAfterPartialPurchaseRemainsAllowed() (gas: 4063727)
+[PASS] test_FailedRefundClaimRemainsSafelyClaimable() (gas: 4079357)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 4.05ms (3.06ms CPU time)
+
+Ran 7 tests for test/PMFIOpLendingV22.boundary.t.sol:PMFIOpLendingV22BoundaryTest
+[PASS] test_EarlySettlementRejectedBeforeFullRepayment() (gas: 3984092)
+[PASS] test_FullRepaymentAllowedAtExactDeadline() (gas: 4016026)
+[PASS] test_MinimumFundingPeriodBoundary() (gas: 3920493)
+[PASS] test_PurchasePauseBlocksBuyButNotBorrowerCancellation() (gas: 3860587)
+[PASS] test_RepaymentRejectedAfterDeadlineAndDefaultSettles() (gas: 4029205)
+[PASS] test_RevertWhenCreationFeeIsWrong() (gas: 57426)
+[PASS] test_SaleExpiresAtExactFundingDeadline() (gas: 3841121)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 5.53ms (4.32ms CPU time)
+
+Ran 4 tests for test/PMFIOpLendingV22.cumulative-pricing-regression.t.sol:PMFIOpLendingV22CumulativePricingRegressionTest
+[PASS] test_FragmentedFullFillStillCollectsExactTarget() (gas: 4129318)
+[PASS] test_FragmentedPartialFillsCollectCumulativeSellerPrice() (gas: 4064209)
+[PASS] test_QuoteSequenceUsesCumulativeSellerEntitlement() (gas: 4029457)
+[PASS] test_SplitAndSinglePartialFillsRaiseSameAmount() (gas: 7935790)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 6.25ms (5.35ms CPU time)
+
+Ran 7 tests for test/PMFIOpLendingV22.full-repayment-regression.t.sol:PMFIOpLendingV22FullRepaymentRegressionTest
+[PASS] test_FailedCollateralReturnRevertsRepaymentAtomically() (gas: 4125284)
+[PASS] test_FullRepaymentRejectedAfterDeadline() (gas: 4018342)
+[PASS] test_FullRepaymentUsesExactFundedObligation() (gas: 4090164)
+[PASS] test_InsufficientApprovalCannotPartiallyRepay() (gas: 4072659)
+[PASS] test_NRemainsNonTransferableAfterFundingCloses() (gas: 3991545)
+[PASS] test_OnlyBorrowerCanRepayInFull() (gas: 4016442)
+[PASS] test_PartialExerciseEntryPointIsDisabled() (gas: 4016335)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 6.33ms (5.29ms CPU time)
+
+Ran 4 tests for test/PMFIOpLendingV22.fuzz.t.sol:PMFIOpLendingV22FuzzTest
+[PASS] testFuzz_DefaultSplitRedemptionsConserveCollateral(uint8) (runs: 1000, μ: 4044547, ~: 4044537)
+[PASS] testFuzz_PartialCancellationAccounting(uint8) (runs: 1000, μ: 4029668, ~: 4029658)
+[PASS] testFuzz_PartialFundingFullRepaymentConservesUsdc(uint8,uint8) (runs: 1000, μ: 4095517, ~: 4096232)
+[PASS] testFuzz_SplitPurchasesMatchSinglePurchase(uint8,uint8) (runs: 1000, μ: 7995572, ~: 7995588)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 5.01s (5.01s CPU time)
+
+Ran 4 tests for test/PMFIOpLendingV22.manual-review-pass1-regression.t.sol:PMFIOpLendingV22ManualReviewPass1RegressionTest
+[PASS] test_PostCreationFeeCannotUnderpayDefaultRedemption() (gas: 11123488)
+[PASS] test_PostCreationFeeCannotUnderpayPairRedemption() (gas: 11204025)
+[PASS] test_PostRepaymentFeeCannotUnderpayUsdcRedemption() (gas: 11138783)
+[PASS] test_StrictAllowlistOwnerCannotRenounceOwnership() (gas: 7024272)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 5.59ms (5.04ms CPU time)
+
+Ran 5 tests for test/PMFIOpLendingV22.strict-allowlist-regression.t.sol:PMFIOpLendingV22StrictAllowlistRegressionTest
+[PASS] test_DelistingBlocksNewPositionsButPreservesExistingVault() (gas: 3932899)
+[PASS] test_ExplicitlyAllowlistedCollateralCanCreatePosition() (gas: 3907032)
+[PASS] test_PermissionlessCollateralEntryPointIsRemoved() (gas: 5854)
+[PASS] test_TwoStepOwnerControlsCollateralAllowlist() (gas: 61259)
+[PASS] test_UnallowlistedCollateralCannotBeEnabledByOwner() (gas: 61340)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 2.98ms (2.05ms CPU time)
+
+Ran 8 tests for test/PMFIOpLendingV22.stateful.invariant.t.sol:PMFIOpLendingV22StatefulInvariantTest
+[PASS] invariant_AllLegTokensRemainKnown() (runs: 256, calls: 12800, reverts: 0)
+
+╭-------------------------+-----------------------+-------+---------+----------╮
+| Contract                | Selector              | Calls | Reverts | Discards |
++==============================================================================+
+| PMFIV22LifecycleHandler | advanceTime           | 1097  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | buy                   | 1021  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | cancel                | 1097  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | claimCollateralRefund | 1081  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | closeExpired          | 1095  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | donateCollateral      | 1025  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | donateUsdc            | 1082  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | redeemP               | 1038  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | redeemPair            | 1104  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | repayInFull           | 1060  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | settle                | 1051  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | transferP             | 1049  | 0       | 0        |
+╰-------------------------+-----------------------+-------+---------+----------╯
+
+[PASS] invariant_BinarySettlementAndRepayment() (runs: 256, calls: 12800, reverts: 0)
+
+╭-------------------------+-----------------------+-------+---------+----------╮
+| Contract                | Selector              | Calls | Reverts | Discards |
++==============================================================================+
+| PMFIV22LifecycleHandler | advanceTime           | 1097  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | buy                   | 1021  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | cancel                | 1097  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | claimCollateralRefund | 1081  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | closeExpired          | 1095  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | donateCollateral      | 1025  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | donateUsdc            | 1082  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | redeemP               | 1038  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | redeemPair            | 1104  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | repayInFull           | 1060  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | settle                | 1051  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | transferP             | 1049  | 0       | 0        |
+╰-------------------------+-----------------------+-------+---------+----------╯
+
+[PASS] invariant_ClosedStatesNeverReopen() (runs: 256, calls: 12800, reverts: 0)
+
+╭-------------------------+-----------------------+-------+---------+----------╮
+| Contract                | Selector              | Calls | Reverts | Discards |
++==============================================================================+
+| PMFIV22LifecycleHandler | advanceTime           | 1097  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | buy                   | 1021  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | cancel                | 1097  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | claimCollateralRefund | 1081  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | closeExpired          | 1095  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | donateCollateral      | 1025  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | donateUsdc            | 1082  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | redeemP               | 1038  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | redeemPair            | 1104  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | repayInFull           | 1060  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | settle                | 1051  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | transferP             | 1049  | 0       | 0        |
+╰-------------------------+-----------------------+-------+---------+----------╯
+
+[PASS] invariant_DonationsCreateNoClaims() (runs: 256, calls: 12800, reverts: 0)
+
+╭-------------------------+-----------------------+-------+---------+----------╮
+| Contract                | Selector              | Calls | Reverts | Discards |
++==============================================================================+
+| PMFIV22LifecycleHandler | advanceTime           | 1097  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | buy                   | 1021  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | cancel                | 1097  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | claimCollateralRefund | 1081  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | closeExpired          | 1095  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | donateCollateral      | 1025  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | donateUsdc            | 1082  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | redeemP               | 1038  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | redeemPair            | 1104  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | repayInFull           | 1060  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | settle                | 1051  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | transferP             | 1049  | 0       | 0        |
+╰-------------------------+-----------------------+-------+---------+----------╯
+
+[PASS] invariant_MarketplaceCumulativeAccounting() (runs: 256, calls: 12800, reverts: 0)
+
+╭-------------------------+-----------------------+-------+---------+----------╮
+| Contract                | Selector              | Calls | Reverts | Discards |
++==============================================================================+
+| PMFIV22LifecycleHandler | advanceTime           | 1097  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | buy                   | 1021  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | cancel                | 1097  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | claimCollateralRefund | 1081  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | closeExpired          | 1095  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | donateCollateral      | 1025  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | donateUsdc            | 1082  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | redeemP               | 1038  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | redeemPair            | 1104  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | repayInFull           | 1060  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | settle                | 1051  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | transferP             | 1049  | 0       | 0        |
+╰-------------------------+-----------------------+-------+---------+----------╯
+
+[PASS] invariant_NAccountingAndCustody() (runs: 256, calls: 12800, reverts: 0)
+
+╭-------------------------+-----------------------+-------+---------+----------╮
+| Contract                | Selector              | Calls | Reverts | Discards |
++==============================================================================+
+| PMFIV22LifecycleHandler | advanceTime           | 1097  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | buy                   | 1021  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | cancel                | 1097  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | claimCollateralRefund | 1081  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | closeExpired          | 1095  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | donateCollateral      | 1025  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | donateUsdc            | 1082  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | redeemP               | 1038  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | redeemPair            | 1104  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | repayInFull           | 1060  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | settle                | 1051  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | transferP             | 1049  | 0       | 0        |
+╰-------------------------+-----------------------+-------+---------+----------╯
+
+[PASS] invariant_PSupplyMatchesClaims() (runs: 256, calls: 12800, reverts: 0)
+
+╭-------------------------+-----------------------+-------+---------+----------╮
+| Contract                | Selector              | Calls | Reverts | Discards |
++==============================================================================+
+| PMFIV22LifecycleHandler | advanceTime           | 1097  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | buy                   | 1021  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | cancel                | 1097  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | claimCollateralRefund | 1081  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | closeExpired          | 1095  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | donateCollateral      | 1025  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | donateUsdc            | 1082  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | redeemP               | 1038  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | redeemPair            | 1104  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | repayInFull           | 1060  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | settle                | 1051  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | transferP             | 1049  | 0       | 0        |
+╰-------------------------+-----------------------+-------+---------+----------╯
+
+[PASS] invariant_TokenConservationAndBacking() (runs: 256, calls: 12800, reverts: 0)
+
+╭-------------------------+-----------------------+-------+---------+----------╮
+| Contract                | Selector              | Calls | Reverts | Discards |
++==============================================================================+
+| PMFIV22LifecycleHandler | advanceTime           | 1097  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | buy                   | 1021  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | cancel                | 1097  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | claimCollateralRefund | 1081  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | closeExpired          | 1095  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | donateCollateral      | 1025  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | donateUsdc            | 1082  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | redeemP               | 1038  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | redeemPair            | 1104  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | repayInFull           | 1060  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | settle                | 1051  | 0       | 0        |
+|-------------------------+-----------------------+-------+---------+----------|
+| PMFIV22LifecycleHandler | transferP             | 1049  | 0       | 0        |
+╰-------------------------+-----------------------+-------+---------+----------╯
+
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 17.82s (27.95s CPU time)
+
+Ran 14 test suites in 17.86s (22.91s CPU time): 71 tests passed, 0 failed, 0 skipped (71 total tests)

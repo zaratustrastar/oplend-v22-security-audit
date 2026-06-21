@@ -1,0 +1,9 @@
+=== NORMALIZED LOCAL-TO-ONCHAIN BYTECODE COMPARISON ===
+Local runtime bytes:   21839
+Onchain runtime bytes: 21839
+Local raw SHA-256:     078c25e80bdad655150a85ac64d807e26625941d1001586c02647358753c69f8
+Onchain SHA-256:       f2757c08bf8d3bf9dabd17f55bca1f840a0b5be75e959e7f70d8e759723e7c7b
+Immutable locations:   8
+Immutable bytes:       256
+RESULT: EXACT MATCH AFTER IMMUTABLE NORMALIZATION
+The local V2.2 artifact corresponds to the deployed factory runtime, including metadata.

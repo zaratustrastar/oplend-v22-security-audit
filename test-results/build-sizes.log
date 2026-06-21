@@ -1,0 +1,162 @@
+Compiling 28 files with Solc 0.8.24
+Solc 0.8.24 finished in 248.69s
+Compiler run successful!
+
+╭------------------------------------+------------------+-------------------+--------------------+---------------------╮
+| Contract                           | Runtime Size (B) | Initcode Size (B) | Runtime Margin (B) | Initcode Margin (B) |
++======================================================================================================================+
+| Address                            | 57               | 85                | 24,519             | 49,067              |
+|------------------------------------+------------------+-------------------+--------------------+---------------------|
+| Math                               | 57               | 85                | 24,519             | 49,067              |
+|------------------------------------+------------------+-------------------+--------------------+---------------------|
+| PMFILegTokenV22                    | 2,602            | 3,681             | 21,974             | 45,471              |
+|------------------------------------+------------------+-------------------+--------------------+---------------------|
+| PMFIPositionFactoryV22             | 21,839           | 29,016            | 2,737              | 20,136              |
+|------------------------------------+------------------+-------------------+--------------------+---------------------|
+| PMFIPositionVaultV22               | 10,151           | 16,120            | 14,425             | 33,032              |
+|------------------------------------+------------------+-------------------+--------------------+---------------------|
+| PMFIPrimaryMarketplaceV22          | 6,168            | 6,501             | 18,408             | 42,651              |
+|------------------------------------+------------------+-------------------+--------------------+---------------------|
+| PMFIV22LifecycleHandler            | 10,979           | 12,052            | 13,597             | 37,100              |
+|------------------------------------+------------------+-------------------+--------------------+---------------------|
+| SafeERC20                          | 57               | 85                | 24,519             | 49,067              |
+|------------------------------------+------------------+-------------------+--------------------+---------------------|
+| V22AdversarialToken                | 1,876            | 2,834             | 22,700             | 46,318              |
+|------------------------------------+------------------+-------------------+--------------------+---------------------|
+| V22BinaryToken                     | 2,237            | 3,195             | 22,339             | 45,957              |
+|------------------------------------+------------------+-------------------+--------------------+---------------------|
+| V22BlocklistUsdc                   | 2,121            | 2,923             | 22,455             | 46,229              |
+|------------------------------------+------------------+-------------------+--------------------+---------------------|
+| V22BoundaryToken                   | 1,876            | 2,834             | 22,700             | 46,318              |
+|------------------------------------+------------------+-------------------+--------------------+---------------------|
+| V22CumulativePricingToken          | 1,876            | 2,834             | 22,700             | 46,318              |
+|------------------------------------+------------------+-------------------+--------------------+---------------------|
+| V22FalseReturnCollateral           | 1,640            | 2,390             | 22,936             | 46,762              |
+|------------------------------------+------------------+-------------------+--------------------+---------------------|
+| V22FeeOnTransferToken              | 2,331            | 3,294             | 22,245             | 45,858              |
+|------------------------------------+------------------+-------------------+--------------------+---------------------|
+| V22FullRepaymentBlockingCollateral | 2,237            | 3,037             | 22,339             | 46,115              |
+|------------------------------------+------------------+-------------------+--------------------+---------------------|
+| V22FullRepaymentToken              | 1,876            | 2,834             | 22,700             | 46,318              |
+|------------------------------------+------------------+-------------------+--------------------+---------------------|
+| V22FuzzToken                       | 1,876            | 2,834             | 22,700             | 46,318              |
+|------------------------------------+------------------+-------------------+--------------------+---------------------|
+| V22NoReturnCollateral              | 1,458            | 1,812             | 23,118             | 47,340              |
+|------------------------------------+------------------+-------------------+--------------------+---------------------|
+| V22Pass2OutboundFeeToken           | 2,709            | 3,667             | 21,867             | 45,485              |
+|------------------------------------+------------------+-------------------+--------------------+---------------------|
+| V22Pass3SenderSurchargeToken       | 2,754            | 3,712             | 21,822             | 45,440              |
+|------------------------------------+------------------+-------------------+--------------------+---------------------|
+| V22PrefundToken                    | 1,876            | 2,834             | 22,700             | 46,318              |
+|------------------------------------+------------------+-------------------+--------------------+---------------------|
+| V22ReentrantCallbackToken          | 3,827            | 4,785             | 20,749             | 44,367              |
+|------------------------------------+------------------+-------------------+--------------------+---------------------|
+| V22RefundBlockingCollateral        | 2,237            | 3,036             | 22,339             | 46,116              |
+|------------------------------------+------------------+-------------------+--------------------+---------------------|
+| V22RefundToken                     | 1,876            | 2,834             | 22,700             | 46,318              |
+|------------------------------------+------------------+-------------------+--------------------+---------------------|
+| V22SlashableCollateral             | 2,098            | 2,900             | 22,478             | 46,252              |
+|------------------------------------+------------------+-------------------+--------------------+---------------------|
+| V22StatefulMockERC20               | 1,876            | 2,834             | 22,700             | 46,318              |
+|------------------------------------+------------------+-------------------+--------------------+---------------------|
+| V22StrictAllowlistToken            | 1,876            | 2,834             | 22,700             | 46,318              |
+|------------------------------------+------------------+-------------------+--------------------+---------------------|
+| V22SwitchableFeeToken              | 2,588            | 3,551             | 21,988             | 45,601              |
+╰------------------------------------+------------------+-------------------+--------------------+---------------------╯
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/PMFIOpLendingV22.sol:198:13
+    │
+198 │         if (config.fundingDeadline <= block.timestamp || config.repaymentDeadline <= config.fundingDeadline) {
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/PMFIOpLendingV22.sol:373:13
+    │
+373 │         if (block.timestamp > repaymentDeadline) {
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/PMFIOpLendingV22.sol:442:31
+    │
+442 │         bool deadlinePassed = block.timestamp > repaymentDeadline;
+    │                               ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/PMFIOpLendingV22.sol:686:13
+    │
+686 │         if (params.fundingDeadline <= block.timestamp) revert BadDeadlines();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/PMFIOpLendingV22.sol:867:13
+    │
+867 │         if (expiry <= block.timestamp) revert BadExpiry();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/PMFIOpLendingV22.sol:952:13
+    │
+952 │         if (block.timestamp >= s.expiry) revert SaleExpired();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/PMFIOpLendingV22.sol:998:13
+    │
+998 │         if (block.timestamp < s.expiry) revert BadExpiry();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ test/PMFIOpLendingV22.stateful.invariant.t.sol:148:26
+    │
+148 │             !s.active || block.timestamp >= s.expiry || vault.fundingClosed() || vault.settled()
+    │                          ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ test/PMFIOpLendingV22.stateful.invariant.t.sol:189:26
+    │
+189 │         if (!s.active || block.timestamp < s.expiry) {
+    │                          ━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ test/PMFIOpLendingV22.stateful.invariant.t.sol:203:13
+    │
+203 │         if (block.timestamp >= maximumTimestamp) {
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ test/PMFIOpLendingV22.stateful.invariant.t.sol:266:58
+    │
+266 │         if (!vault.fundingClosed() || vault.settled() || block.timestamp > vault.repaymentDeadline()) {
+    │                                                          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ test/PMFIOpLendingV22.stateful.invariant.t.sol:318:40
+    │
+318 │         if (!vault.canSettleEarly() && block.timestamp <= vault.repaymentDeadline()) {
+    │                                        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+

@@ -1,0 +1,9 @@
+No files changed, compilation skipped
+
+Ran 3 tests for test/PMFIOpLendingV22.prefund-regression.t.sol:PMFIOpLendingV22PrefundRegressionTest
+[PASS] test_DonationDoesNotIncreaseBorrowerRefundClaim() (gas: 4055224)
+[PASS] test_DonationDoesNotIncreaseDefaultRecovery() (gas: 4046284)
+[PASS] test_PrefundDoesNotBlockCreationOrMintExtraClaims() (gas: 3901160)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 3.34ms (3.10ms CPU time)
+
+Ran 1 test suite in 12.90ms (3.34ms CPU time): 3 tests passed, 0 failed, 0 skipped (3 total tests)

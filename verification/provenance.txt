@@ -1,0 +1,10 @@
+Prepared UTC: 2026-06-21T01:01:56Z
+Reviewed source repository: /root/oplendingtest
+Reviewed source branch: deploy/oplending-v22-base
+Reviewed source commit: 37c5ce52e2714222c25f94d75c31522755cc6827
+Reviewed source SHA-256: c79797d82e6a294a690393b5512012989bd053e6d1b7c16b8ca5c1e5b233f79c
+Reviewed factory runtime bytes: 21839
+Reviewed factory raw runtime SHA-256: 078c25e80bdad655150a85ac64d807e26625941d1001586c02647358753c69f8
+OpenZeppelin package version: 5.0.2
+Target repository: https://github.com/zaratustrastar/oplend-v22-security-audit.git
+Compiler remappings: exact reviewed set retained
